@@ -1,0 +1,41 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container mt-4">
+    <h2>Lista de Productos</h2>
+    <a asp-page="Crear" class="btn btn-primary mb-3">Nuevo Producto</a>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Productos)
+            {
+                <tr>
+                    <td>@p.id</td>
+                    <td>@p.nombre</td>
+                    <td>@p.precio.ToString("C")</td>
+                    <td>@p.stock</td>
+                    <td>@p.categoria</td>
+                    <td>
+                        <a asp-page="Editar" asp-route-id="@p.id" class="btn btn-warning btn-sm">Editar</a>
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@p.id" style="display: inline">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar producto?')">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

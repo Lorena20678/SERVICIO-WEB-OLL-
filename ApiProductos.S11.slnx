@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ApiProductos.S11/ApiProductos.S11.csproj" />
+  <Project Path="WebFormulario/WebFormulario.csproj" />
+</Solution>
