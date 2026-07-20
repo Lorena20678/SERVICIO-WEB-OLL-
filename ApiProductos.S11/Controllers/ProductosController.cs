@@ -48,7 +48,7 @@ namespace ApiProductos.S11.Controllers
             return Ok(producto);
         }
 
- 
+
         [HttpPut("{id}")]
         public ActionResult Actualizar(int id, [FromBody] Producto productoActualizado)
         {
